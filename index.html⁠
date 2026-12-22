@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración de codificación y adaptabilidad móvil sin dependencias externas -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constructora Reyes LG, SRL | Ingeniería Civil, Maquinaria Pesada y Agregados</title>
+
+  <style>
+    /* Paleta corporativa B2B: Blanco, Crema Suave, Amarillo Dorado y Marrón Oscuro */
+    :root {
+      --color-white: #FFFFFF;
+      --color-cream: #FAF7F2;
+      --color-cream-soft: #F3EDE2;
+      --color-border: #E5DCCB;
+      --color-gold: #F2AF1E;
+      --color-gold-hover: #E09E10;
+      --color-brown: #3E1F0C;
+      --color-brown-text: #3A1E0D;
+      --color-brown-muted: #643C22;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 10px 26px rgba(62, 31, 12, 0.06);
+      --shadow-btn: 0 6px 16px rgba(242, 175, 30, 0.28);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--color-cream);
+      color: var(--color-brown-text);
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Encabezado corporativo y selector interactivo de logotipo */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 76px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--color-brown);
+      text-transform: uppercase;
+    }
+
+    .brand-legal {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-gold-hover);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .logo-dropzone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-cream);
+      border: 1px dashed var(--color-border);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .logo-dropzone.is-dragover {
+      border-color: var(--color-gold);
+      border-style: solid;
+      background-color: rgba(242, 175, 30, 0.14);
+    }
+
+    .logo-preview-img {
+      display: none;
+      max-height: 44px;
+      max-width: 132px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .logo-preview-img.is-visible {
+      display: block;
+    }
+
+    .logo-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .logo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-white);
+      color: var(--color-brown);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .logo-btn:hover,
+    .logo-btn:focus-visible {
+      background-color: var(--color-cream-soft);
+      border-color: var(--color-brown);
+    }
+
+    .logo-btn--primary {
+      background-color: rgba(242, 175, 30, 0.2);
+      border-color: #D49712;
+      color: var(--color-brown);
+    }
+
+    .logo-btn--primary:hover,
+    .logo-btn--primary:focus-visible {
+      background-color: var(--color-gold);
+    }
+
+    .logo-btn[hidden] {
+      display: none;
+    }
+
+    /* Ocultar controles de edición del logo para mostrar solo el logotipo limpio */
+    .logo-dropzone {
+      padding: 4px;
+      border: none;
+      background-color: transparent;
+    }
+
+    .logo-controls {
+      display: none;
+    }
+
+    .visually-hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Navegación principal */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-item {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-brown-muted);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item:focus-visible {
+      color: var(--color-brown);
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-cream);
+      color: var(--color-brown);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 12px 20px 18px;
+      background-color: var(--color-white);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-drawer-link {
+      display: block;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-cream);
+      color: var(--color-brown);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Botones de acción */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #C98B08;
+      background-color: var(--color-gold);
+      color: var(--color-brown);
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-gold:hover,
+    .btn-gold:focus-visible {
+      background-color: var(--color-gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-white);
+      color: var(--color-brown);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      background-color: var(--color-cream-soft);
+      border-color: var(--color-brown);
+    }
+
+    /* Sección principal B2B */
+    .hero-section {
+      padding: 46px 0 58px;
+      background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-white) 100%);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      color: var(--color-brown);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-gold);
+    }
+
+    .hero-title {
+      margin: 16px 0 14px;
+      font-size: 2rem;
+      line-height: 1.16;
+      font-weight: 800;
+      color: var(--color-brown);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-description {
+      margin: 0 0 24px;
+      font-size: 1.02rem;
+      color: var(--color-brown-muted);
+      max-width: 700px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .summary-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-top: 4px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--color-brown-muted);
+      margin-bottom: 6px;
+    }
+
+    .box-heading {
+      margin: 0 0 16px;
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--color-brown);
+    }
+
+    .pillar-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pillar-item {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-cream);
+      border: 1px solid var(--color-border);
+    }
+
+    .pillar-title {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--color-brown);
+    }
+
+    .pillar-text {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--color-brown-muted);
+      margin-top: 2px;
+    }
+
+    /* Secciones de contenido */
+    .content-section {
+      padding: 58px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .content-section--white {
+      background-color: var(--color-white);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.65rem;
+      line-height: 1.22;
+      font-weight: 800;
+      color: var(--color-brown);
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      margin: 0 0 24px;
+      font-size: 1rem;
+      color: var(--color-brown-muted);
+      max-width: 880px;
+    }
+
+    .history-card {
+      background-color: var(--color-cream);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .metric-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-gold);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-brown-muted);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--color-brown);
+      margin-top: 3px;
+    }
+
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: var(--color-cream);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .service-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: rgba(242, 175, 30, 0.2);
+      border: 1px solid var(--color-border);
+      color: var(--color-brown);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-heading {
+      margin: 0 0 8px;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--color-brown);
+    }
+
+    .service-copy {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--color-brown-muted);
+    }
+
+    .service-cta {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-brown);
+    }
+
+    .service-cta:hover {
+      color: var(--color-brown-muted);
+    }
+
+    /* Contacto y cotización */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background-color: var(--color-cream);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-entry {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-brown-muted);
+    }
+
+    .contact-data {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--color-brown);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-brown);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      color: var(--color-brown);
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      box-shadow: 0 0 0 3px rgba(242, 175, 30, 0.24);
+    }
+
+    textarea.form-control {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-white);
+      border: 1px solid var(--color-gold);
+      color: var(--color-brown);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    /* Pie de página sincronizado con el logotipo */
+    .site-footer {
+      background-color: var(--color-brown);
+      color: var(--color-cream);
+      padding: 40px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.18);
+    }
+
+    .footer-brand-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-white);
+      color: var(--color-brown);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-img {
+      display: none;
+      max-height: 48px;
+      max-width: 144px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .footer-logo-img.is-visible {
+      display: block;
+    }
+
+    .footer-title {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--color-gold);
+    }
+
+    .footer-text {
+      margin: 4px 0;
+      font-size: 0.9rem;
+      color: rgba(250, 247, 242, 0.9);
+    }
+
+    .footer-nav {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-link {
+      font-size: 0.9rem;
+      color: rgba(250, 247, 242, 0.88);
+    }
+
+    .footer-link:hover {
+      color: var(--color-gold);
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      font-size: 0.82rem;
+      color: rgba(250, 247, 242, 0.74);
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-title {
+        font-size: 2.35rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .nav-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.35fr 0.75fr 1fr;
+        align-items: start;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero-section {
+        padding: 64px 0 72px;
+      }
+
+      .content-section {
+        padding: 72px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: 2.65rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado corporativo con selector interactivo de logotipo -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-cluster">
+          <a href="#inicio" class="brand-identity" aria-label="Constructora Reyes LG, SRL">
+            <span class="brand-wordmark">
+              <span class="brand-name">CONSTRUCTORA REYES LG</span>
+              <span class="brand-legal">SRL</span>
+            </span>
+          </a>
+
+          <div
+            id="logoDropzone"
+            class="logo-dropzone"
+            role="group"
+            aria-label="Selector de logotipo de Constructora Reyes LG, SRL"
+          >
+            <img id="headerLogoImg" class="logo-preview-img" alt="Logotipo de Constructora Reyes LG, SRL" />
+
+            <input
+              type="file"
+              id="logoFileInput"
+              class="visually-hidden-input"
+              accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml"
+            />
+
+            <div class="logo-controls">
+              <button type="button" id="uploadLogoBtn" class="logo-btn logo-btn--primary">
+                Subir logo
+              </button>
+              <button type="button" id="resetLogoBtn" class="logo-btn" hidden>
+                Restablecer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-item">Inicio</a>
+          <a href="#trayectoria" class="nav-item">Trayectoria</a>
+          <a href="#servicios" class="nav-item">Servicios</a>
+          <a href="#contacto" class="nav-item">Contacto</a>
+          <a href="#contacto" data-service-line="Cotización general" class="btn-gold">Solicitar cotización</a>
+        </nav>
+
+        <button
+          type="button"
+          id="navToggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Abrir menú"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Menú móvil">
+      <div class="mobile-drawer-links">
+        <a href="#inicio" class="mobile-drawer-link">Inicio</a>
+        <a href="#trayectoria" class="mobile-drawer-link">Trayectoria</a>
+        <a href="#servicios" class="mobile-drawer-link">Servicios</a>
+        <a href="#contacto" class="mobile-drawer-link">Contacto</a>
+        <a href="#contacto" data-service-line="Cotización general" class="btn-gold" style="margin-top: 6px; width: 100%;">
+          Solicitar cotización
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero B2B -->
+    <section id="inicio" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="pill-tag">
+              <span class="pill-dot" aria-hidden="true"></span>
+              San Cristóbal, República Dominicana · Gestión B2B
+            </span>
+
+            <h1 class="hero-title">
+              Ingeniería civil, maquinaria pesada y agregados con respaldo corporativo
+            </h1>
+
+            <p class="hero-description">
+              <strong>Constructora Reyes LG, SRL</strong> ofrece gestión ejecutiva, administrativa y comercial desde San Cristóbal, República Dominicana, respaldando ingeniería civil y obras civiles en general, alquiler de maquinaria y equipos pesados, y suministro de agregados y materiales de construcción (tierra y piedra, hormigón, cemento, componentes estructurales, prefabricados, acabados, instalaciones y mantenimiento de edificaciones).
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contacto" data-service-line="Cotización general" class="btn-gold">Solicitar cotización</a>
+              <a href="#trayectoria" class="btn-outline">Ver trayectoria</a>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-label="Resumen ejecutivo corporativo">
+            <span class="section-eyebrow">Enfoque corporativo</span>
+            <h2 class="box-heading">Constructora Reyes LG, SRL</h2>
+            <ul class="pillar-list">
+              <li class="pillar-item">
+                <strong class="pillar-title">Gestión Ejecutiva y Administrativa</strong>
+                <span class="pillar-text">Orden documental, formalidad en acuerdos y control administrativo en cada operación B2B.</span>
+              </li>
+              <li class="pillar-item">
+                <strong class="pillar-title">Gestión Comercial Corporativa</strong>
+                <span class="pillar-text">Condiciones claras, cotizaciones estructuradas y atención ágil para empresas e instituciones.</span>
+              </li>
+              <li class="pillar-item">
+                <strong class="pillar-title">Cobertura Integral de Construcción</strong>
+                <span class="pillar-text">Obras civiles, alquiler de equipos pesados, agregados, materiales, instalaciones y mantenimiento.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria desde el 21 de noviembre de 2022 -->
+    <section id="trayectoria" class="content-section content-section--white">
+      <div class="container">
+        <span class="section-eyebrow">Trayectoria corporativa</span>
+        <h2 class="section-title">Constituida el 21 de noviembre de 2022 en San Cristóbal</h2>
+
+        <div class="history-card">
+          <p class="section-subtitle" style="margin-bottom: 14px;">
+            <strong>Constructora Reyes LG, SRL</strong> fue constituida el <strong>21 de noviembre de 2022</strong> (<strong>Registro Mercantil 7347SC</strong>) en <strong>San Cristóbal, República Dominicana</strong>. Desde su constitución, la empresa ha enfocado su desarrollo en la gestión ejecutiva, administrativa y comercial para atender demandas corporativas e institucionales con seriedad y cumplimiento.
+          </p>
+          <p class="section-subtitle" style="margin-bottom: 0;">
+            En San Cristóbal, República Dominicana, la compañía ha consolidado relaciones comerciales y esquemas de suministro y arrendamiento orientados a proyectos de ingeniería civil, alquiler de equipos pesados y abastecimiento de agregados y materiales de construcción.
+          </p>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Constitución</span>
+              <span class="metric-value">21 de noviembre de 2022</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Registro Mercantil</span>
+              <span class="metric-value">7347SC · San Cristóbal, RD</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Modelo de Atención</span>
+              <span class="metric-value">Empresas e Instituciones B2B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Líneas de servicio B2B -->
+    <section id="servicios" class="content-section">
+      <div class="container">
+        <span class="section-eyebrow">Servicios corporativos</span>
+        <h2 class="section-title">Líneas comerciales de construcción, equipos y suministros</h2>
+        <p class="section-subtitle">
+          Portafolio B2B estructurado para responder a requerimientos empresariales e institucionales en ingeniería civil, maquinaria pesada, agregados y materiales.
+        </p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <span class="service-badge">Ingeniería Civil</span>
+              <h3 class="service-heading">Ingeniería civil y obras civiles en general</h3>
+              <p class="service-copy">
+                Gestión comercial y administrativa de obras civiles, construcción general de edificaciones, estructuras permanentes y servicios profesionales de ingeniería.
+              </p>
+            </div>
+            <a href="#contacto" data-service-line="Ingeniería civil y obras civiles en general" class="service-cta">
+              Solicitar cotización →
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-badge">Equipos Pesados</span>
+              <h3 class="service-heading">Alquiler de maquinaria y equipos pesados</h3>
+              <p class="service-copy">
+                Arrendamiento corporativo de maquinaria y equipo pesado de construcción, además de equipos de apoyo para obras y mantenimiento bajo acuerdos claros.
+              </p>
+            </div>
+            <a href="#contacto" data-service-line="Alquiler de maquinaria y equipos pesados" class="service-cta">
+              Solicitar cotización →
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-badge">Agregados y Materiales</span>
+              <h3 class="service-heading">Suministro de agregados y materiales de construcción</h3>
+              <p class="service-copy">
+                Suministro B2B de tierra y piedra, agregados, hormigón, cemento y yeso, componentes estructurales, productos estructurales y estructuras prefabricadas.
+              </p>
+            </div>
+            <a href="#contacto" data-service-line="Suministro de agregados y materiales de construcción" class="service-cta">
+              Solicitar cotización →
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-badge">Acabados y Mantenimiento</span>
+              <h3 class="service-heading">Acabados, prefabricados, instalaciones y mantenimiento</h3>
+              <p class="service-copy">
+                Provisión y gestión de aislamiento, acabados de exteriores e interiores, puertas, ventanas y vidrio, instalaciones de plomería y mantenimiento y reparación de edificaciones e instalaciones.
+              </p>
+            </div>
+            <a href="#contacto" data-service-line="Acabados, prefabricados, instalaciones y mantenimiento" class="service-cta">
+              Solicitar cotización →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto y cotización B2B -->
+    <section id="contacto" class="content-section content-section--white">
+      <div class="container">
+        <span class="section-eyebrow">Contacto y cotización B2B</span>
+        <h2 class="section-title">Canales oficiales de contacto corporativo</h2>
+        <p class="section-subtitle">
+          San Cristóbal, República Dominicana. Envíe su solicitud de cotización a través del formulario o comuníquese directamente por correo electrónico o teléfono.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 class="box-heading">Información de contacto</h3>
+            <ul class="contact-list">
+              <li class="contact-entry">
+                <span class="contact-label">Ubicación</span>
+                <span class="contact-data">San Cristóbal, República Dominicana</span>
+              </li>
+              <li class="contact-entry">
+                <span class="contact-label">Correo electrónico</span>
+                <a href="mailto:constructorareyessrl@gmail.com" class="contact-data">
+                  constructorareyessrl@gmail.com
+                </a>
+              </li>
+              <li class="contact-entry">
+                <span class="contact-label">Teléfonos</span>
+                <span class="contact-data">
+                  <a href="tel:8094613711">809-461-3711</a> / <a href="tel:8094601934">809-460-1934</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <h3 class="box-heading">Solicitud de cotización</h3>
+            <form id="quoteForm" novalidate>
+              <div class="form-group">
+                <label for="companyName" class="form-label">Empresa o institución</label>
+                <input
+                  type="text"
+                  id="companyName"
+                  name="companyName"
+                  class="form-control"
+                  placeholder="Nombre de la empresa o entidad"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contactPerson" class="form-label">Persona de contacto</label>
+                <input
+                  type="text"
+                  id="contactPerson"
+                  name="contactPerson"
+                  class="form-control"
+                  placeholder="Nombre completo"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactEmail" class="form-label">Correo electrónico</label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="contactEmail"
+                    class="form-control"
+                    placeholder="correo@empresa.com"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactPhone" class="form-label">Teléfono</label>
+                  <input
+                    type="tel"
+                    id="contactPhone"
+                    name="contactPhone"
+                    class="form-control"
+                    placeholder="809-000-0000"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="serviceLine" class="form-label">Línea de servicio</label>
+                <select id="serviceLine" name="serviceLine" class="form-control">
+                  <option value="Cotización general">Cotización general</option>
+                  <option value="Ingeniería civil y obras civiles en general">Ingeniería civil y obras civiles en general</option>
+                  <option value="Alquiler de maquinaria y equipos pesados">Alquiler de maquinaria y equipos pesados</option>
+                  <option value="Suministro de agregados y materiales de construcción">Suministro de agregados y materiales de construcción</option>
+                  <option value="Acabados, prefabricados, instalaciones y mantenimiento">Acabados, prefabricados, instalaciones y mantenimiento</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="projectScope" class="form-label">Detalle del proyecto, alquiler o suministro</label>
+                <textarea
+                  id="projectScope"
+                  name="projectScope"
+                  class="form-control"
+                  placeholder="Describa sus requerimientos de ingeniería civil, equipos pesados, agregados, materiales, prefabricados, acabados, instalaciones o mantenimiento."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-gold" style="width: 100%;">
+                Enviar cotización
+              </button>
+
+              <div id="quoteMessage" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página sincronizado con el logotipo -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-box">
+            <img id="footerLogoImg" class="footer-logo-img" alt="Logotipo de Constructora Reyes LG, SRL" />
+            <span class="brand-wordmark">
+              <span class="brand-name">CONSTRUCTORA REYES LG</span>
+              <span class="brand-legal">SRL</span>
+            </span>
+          </div>
+
+          <p class="footer-title">Constructora Reyes LG, SRL</p>
+          <p class="footer-text">
+            Constituida el 21 de noviembre de 2022 · Registro Mercantil 7347SC · San Cristóbal, República Dominicana. Gestión ejecutiva, administrativa y comercial para ingeniería civil, maquinaria pesada, agregados, materiales, prefabricados, acabados, instalaciones y mantenimiento.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-title">Secciones</p>
+          <ul class="footer-nav">
+            <li><a href="#inicio" class="footer-link">Inicio</a></li>
+            <li><a href="#trayectoria" class="footer-link">Trayectoria</a></li>
+            <li><a href="#servicios" class="footer-link">Servicios</a></li>
+            <li><a href="#contacto" class="footer-link">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Contacto corporativo</p>
+          <p class="footer-text">San Cristóbal, República Dominicana</p>
+          <p class="footer-text">constructorareyessrl@gmail.com</p>
+          <p class="footer-text">809-461-3711 / 809-460-1934</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="yearSpan">2026</span> Constructora Reyes LG, SRL. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Gestión interactiva del logotipo con FileReader, localStorage y sincronización encabezado/pie
+    (function () {
+      const STORAGE_KEY = "constructora_reyes_lg_srl_logo_data_url";
+      const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
+      const ALLOWED_EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp", ".svg"];
+
+      const logoDropzone = document.getElementById("logoDropzone");
+      const logoFileInput = document.getElementById("logoFileInput");
+      const uploadLogoBtn = document.getElementById("uploadLogoBtn");
+      const resetLogoBtn = document.getElementById("resetLogoBtn");
+      const headerLogoImg = document.getElementById("headerLogoImg");
+      const footerLogoImg = document.getElementById("footerLogoImg");
+
+      const navToggle = document.getElementById("navToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const serviceLine = document.getElementById("serviceLine");
+      const quoteForm = document.getElementById("quoteForm");
+      const quoteMessage = document.getElementById("quoteMessage");
+      const yearSpan = document.getElementById("yearSpan");
+
+      function applyLogoState(dataUrl) {
+        const hasLogo = typeof dataUrl === "string" && dataUrl.length > 0;
+
+        if (headerLogoImg) {
+          if (hasLogo) {
+            headerLogoImg.src = dataUrl;
+            headerLogoImg.classList.add("is-visible");
+          } else {
+            headerLogoImg.removeAttribute("src");
+            headerLogoImg.classList.remove("is-visible");
+          }
+        }
+
+        if (footerLogoImg) {
+          if (hasLogo) {
+            footerLogoImg.src = dataUrl;
+            footerLogoImg.classList.add("is-visible");
+          } else {
+            footerLogoImg.removeAttribute("src");
+            footerLogoImg.classList.remove("is-visible");
+          }
+        }
+
+        if (resetLogoBtn) {
+          resetLogoBtn.hidden = !hasLogo;
+        }
+      }
+
+      function readStoredLogo() {
+        try {
+          return window.localStorage.getItem(STORAGE_KEY) || "";
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function saveStoredLogo(dataUrl) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, dataUrl);
+        } catch (err) {
+          // Si excede el espacio de almacenamiento local, se mantiene en memoria durante la sesión
+        }
+      }
+
+      function clearStoredLogo() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ignorar si localStorage no está disponible
+        }
+      }
+
+      function isAcceptedImage(file) {
+        if (!file) return false;
+        if (ALLOWED_TYPES.includes(file.type)) return true;
+        const lowerName = (file.name || "").toLowerCase();
+        return ALLOWED_EXTENSIONS.some(function (ext) {
+          return lowerName.endsWith(ext);
+        });
+      }
+
+      function handleLogoFile(file) {
+        if (!isAcceptedImage(file)) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const result = event.target && event.target.result;
+          if (typeof result === "string" && result.length > 0) {
+            applyLogoState(result);
+            saveStoredLogo(result);
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Inicializar con el logotipo guardado si existe; si no, mostrar solo el botón discreto sin cuadro roto
+      applyLogoState(readStoredLogo());
+
+      if (uploadLogoBtn && logoFileInput) {
+        uploadLogoBtn.addEventListener("click", function () {
+          logoFileInput.click();
+        });
+
+        logoFileInput.addEventListener("change", function (event) {
+          const files = event.target && event.target.files;
+          if (files && files[0]) {
+            handleLogoFile(files[0]);
+          }
+          logoFileInput.value = "";
+        });
+      }
+
+      if (resetLogoBtn) {
+        resetLogoBtn.addEventListener("click", function () {
+          clearStoredLogo();
+          applyLogoState("");
+        });
+      }
+
+      if (logoDropzone) {
+        ["dragenter", "dragover"].forEach(function (eventName) {
+          logoDropzone.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            logoDropzone.classList.add("is-dragover");
+          });
+        });
+
+        ["dragleave", "drop"].forEach(function (eventName) {
+          logoDropzone.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            logoDropzone.classList.remove("is-dragover");
+          });
+        });
+
+        logoDropzone.addEventListener("drop", function (event) {
+          const dt = event.dataTransfer;
+          if (dt && dt.files && dt.files[0]) {
+            handleLogoFile(dt.files[0]);
+          }
+        });
+      }
+
+      if (yearSpan) {
+        yearSpan.textContent = String(new Date().getFullYear());
+      }
+
+      if (navToggle && mobileDrawer) {
+        navToggle.addEventListener("click", function () {
+          const isOpen = mobileDrawer.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mobileDrawer.querySelectorAll("a").forEach(function (anchor) {
+          anchor.addEventListener("click", function () {
+            mobileDrawer.classList.remove("is-open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      document.querySelectorAll("[data-service-line]").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          const selectedLine = trigger.getAttribute("data-service-line");
+          if (serviceLine && selectedLine) {
+            serviceLine.value = selectedLine;
+          }
+        });
+      });
+
+      if (quoteForm && quoteMessage) {
+        quoteForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const companyVal = document.getElementById("companyName").value.trim();
+          const personVal = document.getElementById("contactPerson").value.trim();
+          const emailVal = document.getElementById("contactEmail").value.trim();
+          const phoneVal = document.getElementById("contactPhone").value.trim();
+          const lineVal = serviceLine ? serviceLine.value : "Cotización general";
+          const scopeVal = document.getElementById("projectScope").value.trim();
+
+          if (!companyVal || !personVal || !emailVal || !phoneVal || !scopeVal) {
+            quoteMessage.style.borderColor = "#3E1F0C";
+            quoteMessage.textContent =
+              "Complete todos los campos obligatorios (empresa o institución, persona de contacto, correo electrónico, teléfono y detalle del requerimiento).";
+            quoteMessage.classList.add("is-visible");
+            return;
+          }
+
+          quoteMessage.style.borderColor = "#F2AF1E";
+          quoteMessage.textContent =
+            "Solicitud de cotización registrada para " +
+            companyVal +
+            " (" +
+            lineVal +
+            "). Contacto: " +
+            personVal +
+            " (" +
+            emailVal +
+            " · " +
+            phoneVal +
+            "). Canales directos: constructorareyessrl@gmail.com | 809-461-3711 / 809-460-1934.";
+          quoteMessage.classList.add("is-visible");
+          quoteForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
