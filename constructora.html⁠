@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constructora Reyes LG, SRL | Ingeniería, Construcción y Materiales</title>
+  <style>
+    :root {
+      --dorado: #F2AF1E;
+      --dorado-oscuro: #D4920B;
+      --marron-oscuro: #3E1F0C;
+      --marron-medio: #5A3219;
+      --fondo-claro: #FFFDF9;
+      --texto: #2B180D;
+      --borde: #EADAC0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fondo-claro);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--marron-oscuro) 0%, var(--marron-medio) 100%);
+      color: #FFFFFF;
+      padding: 20px;
+      border-bottom: 5px solid var(--dorado);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background-color: var(--dorado);
+      color: var(--marron-oscuro);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 10px 13px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--dorado);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    nav a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--dorado);
+    }
+
+    .hero {
+      background-color: var(--marron-oscuro);
+      color: #FFFFFF;
+      padding: 56px 20px;
+      border-bottom: 4px solid var(--dorado);
+    }
+
+    .hero-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: rgba(242, 175, 30, 0.16);
+      border: 1px solid var(--dorado);
+      color: var(--dorado);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    h1 span {
+      color: var(--dorado);
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: #F5ECE3;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background-color: var(--dorado);
+      color: var(--marron-oscuro);
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid var(--dorado);
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    section {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 46px 20px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      color: var(--marron-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .section-line {
+      width: 64px;
+      height: 4px;
+      background-color: var(--dorado);
+      margin-bottom: 24px;
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--dorado);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      color: var(--marron-oscuro);
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: #4A3528;
+    }
+
+    .info-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--borde);
+      border-left: 5px solid var(--marron-oscuro);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .info-list li {
+      font-size: 0.94rem;
+      color: var(--texto);
+    }
+
+    .info-list strong {
+      color: var(--marron-oscuro);
+    }
+
+    footer {
+      background-color: var(--marron-oscuro);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 4px solid var(--dorado);
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: var(--dorado);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-badge">RLG</div>
+        <div>
+          <div class="brand-title">Constructora Reyes LG, SRL</div>
+          <div class="brand-sub">San Cristóbal, República Dominicana</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#empresa">Empresa</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="max-width:none;">
+    <div class="hero-inner">
+      <div class="tag">Ingeniería Civil • Construcción • Equipos y Agregados</div>
+      <h1>Soluciones de <span>Construcción</span> e Infraestructura con Respaldo Real</h1>
+      <p>
+        En <strong>Constructora Reyes LG, SRL</strong> ejecutamos obras civiles, movimiento de tierra,
+        supervisión de obras, alquiler de maquinaria pesada y suministro de agregados y materiales
+        de construcción en San Cristóbal y todo el territorio nacional.
+      </p>
+      <div class="btn-group">
+        <a class="btn-primary" href="#contacto">Solicitar Cotización</a>
+        <a class="btn-secondary" href="#servicios">Ver Servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <h2 class="section-title">Nuestros Servicios</h2>
+    <div class="section-line"></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Construcción y Obras Civiles</h3>
+        <p>Ejecución de proyectos de edificación, infraestructura, adecuaciones y obras civiles bajo estándares técnicos y normativos.</p>
+      </div>
+      <div class="card">
+        <h3>Supervisión de Obras</h3>
+        <p>Control técnico, seguimiento de avance, verificación de calidad y cumplimiento de cronogramas en cada etapa del proyecto.</p>
+      </div>
+      <div class="card">
+        <h3>Movimiento de Tierra y Maquinaria</h3>
+        <p>Preparación de terrenos, excavaciones, nivelación y alquiler de maquinaria pesada operativa para proyectos exigentes.</p>
+      </div>
+      <div class="card">
+        <h3>Suministro de Agregados</h3>
+        <p>Distribución confiable de agregados y materiales base para obras públicas, comerciales e industriales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="empresa">
+    <h2 class="section-title">Datos Corporativos</h2>
+    <div class="section-line"></div>
+    <div class="info-box">
+      <p>
+        Constituida el 21 de noviembre de 2022 en San Cristóbal, República Dominicana,
+        <strong>Constructora Reyes LG, SRL</strong> ofrece seriedad operativa, cumplimiento y atención
+        directa a clientes públicos y privados.
+      </p>
+      <ul class="info-list">
+        <li><strong>Razón Social:</strong> Constructora Reyes LG, SRL</li>
+        <li><strong>RNC:</strong> 1-32-72877-7</li>
+        <li><strong>RPE:</strong> 108869</li>
+        <li><strong>Registro Mercantil:</strong> 7347SC</li>
+        <li><strong>Ubicación:</strong> Madre Vieja Norte, San Cristóbal, RD</li>
+        <li><strong>Alcance:</strong> Obra civil, supervisión, movimiento de tierra, maquinaria y agregados</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2 class="section-title">Contacto Directo</h2>
+    <div class="section-line"></div>
+    <div class="info-box">
+      <ul class="info-list">
+        <li><strong>Teléfonos:</strong> 809-461-3711 / 809-460-1934</li>
+        <li><strong>Correo electrónico:</strong> constructorareyessrl@gmail.com</li>
+        <li><strong>Ciudad:</strong> San Cristóbal, República Dominicana</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><span>Constructora Reyes LG, SRL</span> • RNC 1-32-72877-7 • San Cristóbal, República Dominicana</p>
+  </footer>
+</body>
+</html>
